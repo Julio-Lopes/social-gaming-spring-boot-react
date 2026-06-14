@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>Ao vivo agora — NexusPlay</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap');
+    body{ margin:0; padding:0; width:100%; background:#0E1016; -webkit-text-size-adjust:100%; }
+    table{ border-collapse:collapse; }
+    a{ color:#B98BFF; }
+    .btn:hover{ background:#7C3AED !important; }
+    @media (max-width:620px){
+      .container{ width:100% !important; }
+      .px{ padding-left:22px !important; padding-right:22px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#0E1016;">
+
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#0E1016;">
+    <span th:text="${friendName}">Pedro</span> está ao vivo em <span th:text="${gameName}">Baldur's Gate 3</span>. &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0E1016;">
+    <tr>
+      <td align="center" style="padding:28px 16px;">
+
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0"
+               style="width:600px; max-width:600px; background:#12141C; border:1px solid #242838; border-radius:16px; overflow:hidden;">
+
+          <!-- HEADER -->
+          <tr>
+            <td class="px" style="padding:22px 32px; border-bottom:1px solid #242838;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td width="40" height="40" align="center" valign="middle"
+                            style="width:40px; height:40px; background:#8B5CF6; border-radius:10px; color:#FFFFFF; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:15px;">NP</td>
+                        <td style="padding-left:12px; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:16px; letter-spacing:.16em; color:#E8E9F0;">NEXUSPLAY</td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right">
+                    <span style="font-family:'Space Mono','Courier New',monospace; font-size:10px; font-weight:700; letter-spacing:.12em; color:#FF4D5E;">● AO VIVO</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CONTENT -->
+          <tr>
+            <td class="px" style="padding:32px 32px 8px;">
+              <div style="font-family:'Space Mono','Courier New',monospace; font-size:11px; letter-spacing:.16em; color:#FF4D5E;">● TRANSMISSÃO AO VIVO</div>
+              <h1 style="margin:12px 0 0; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:25px; line-height:1.25; color:#F0F1F6;">
+                <span th:text="${friendName}">Pedro</span> está ao vivo agora.
+              </h1>
+            </td>
+          </tr>
+
+          <!-- SESSION CARD -->
+          <tr>
+            <td class="px" style="padding:20px 32px 6px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                     style="background:#171A24; border:1px solid #323750; border-radius:13px; overflow:hidden;">
+                <!-- cover -->
+                <tr>
+                  <td bgcolor="#3a2a6b" height="96"
+                      style="height:96px; background:#3a2a6b; background-image:linear-gradient(135deg,#3a2a6b,#6d4bd6); padding:14px 18px;" valign="top">
+                    <span style="font-family:'Space Mono','Courier New',monospace; font-size:9px; font-weight:700; letter-spacing:.1em; color:#FFFFFF; background:rgba(0,0,0,.38); padding:4px 8px; border-radius:20px;">● AO VIVO</span>
+                  </td>
+                </tr>
+                <!-- game title overlaps visually below cover -->
+                <tr>
+                  <td style="padding:14px 18px 4px;">
+                    <div style="font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:17px; color:#F0F1F6;" th:text="${gameName}">Baldur's Gate 3</div>
+                  </td>
+                </tr>
+                <!-- player row -->
+                <tr>
+                  <td style="padding:6px 18px 16px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td width="34" height="34" align="center" valign="middle"
+                            style="width:34px; height:34px; background:#242838; border-radius:9px; color:#E8E9F0; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:600; font-size:12px;"
+                            th:text="${friendInitials}">PD</td>
+                        <td style="padding-left:10px;">
+                          <span style="font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:600; font-size:14px; color:#E8E9F0;" th:text="${friendName}">Pedro</span>
+                          <span style="font-family:'Space Mono','Courier New',monospace; font-size:11px; color:#7B8094;">&nbsp;·&nbsp;<span th:text="${viewers}">128</span> assistindo</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td class="px" align="left" style="padding:20px 32px 6px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#8B5CF6" class="btn" style="background:#8B5CF6; border-radius:10px;">
+                    <a th:href="${watchUrl}" href="https://nexusplay.gg/live/exemplo"
+                       style="display:inline-block; padding:14px 30px; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:14px; letter-spacing:.02em; color:#FFFFFF; text-decoration:none;">
+                      Assistir agora
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="px" style="padding:14px 32px 30px;">
+              <p style="margin:0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; line-height:1.6; color:#7B8094;">
+                Entre na sessão antes que acabe — transmissões somem do feed quando o jogador sai.
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td class="px" style="padding:20px 32px; border-top:1px solid #242838;">
+              <p style="margin:0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:1.6; color:#7B8094;">
+                Você recebe este aviso porque segue <span th:text="${friendName}">Pedro</span> no NexusPlay.<br>
+                <a th:href="${notificationSettingsUrl}" href="https://nexusplay.gg/configuracoes/notificacoes" style="color:#7B8094; text-decoration:underline;">Gerenciar notificações de transmissões</a> · © 2026 NexusPlay
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+spring:
+  application:
+    name: nexusplay-backend
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+jwt:
+  secret: ${JWT_SECRET:nexusplay-dev-secret-troque-em-producao-0123456789}
+  access-token-expiration: ${JWT_EXPIRATION:3600000}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  mail:
+    from: no-reply@nexusplay.gg
+  password-reset:
+    expiration-minutes: 30
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+  web:
+    resources:
+      add-mappings: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      write-dates-with-zone-id: false
+    deserialization:
+      adjust-dates-to-context-time-zone: false
+    time-zone: UTC
+
+rawg:
+  api-key: ${RAWG_API_KEY:}
+  base-url: https://api.rawg.io/api
+
+twitch:
+  client-id: ${TWITCH_CLIENT_ID:}
+  client-secret: ${TWITCH_CLIENT_SECRET:}
+  redirect-uri: ${TWITCH_REDIRECT_URI:http://localhost:5173/twitch/callback}
+  auth-url: https://id.twitch.tv/oauth2/authorize
+  token-url: https://id.twitch.tv/oauth2/token
+  api-url: https://api.twitch.tv/helix
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nexusplay
+    username: nexusplay
+    password: nexusplay
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.nexusplay: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  data:
+    redis:
+      host: redis
+      port: 6379
+  mail:
+    host: mailhog
+    port: 1025

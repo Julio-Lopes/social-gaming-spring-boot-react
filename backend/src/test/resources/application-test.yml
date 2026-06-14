@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  flyway:
+    enabled: false
+  mail:
+    host: localhost
+    port: 1025
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+jwt:
+  secret: test-secret-at-least-32-characters-long-ok
+  access-token-expiration: 3600000
+  refresh-token-expiration: 604800000
+
+app:
+  frontend-url: http://localhost:5173
+  mail:
+    from: test@nexusplay.gg
+  password-reset:
+    expiration-minutes: 30
+  upload:
+    dir: /tmp/nexusplay-test-uploads
+
+rawg:
+  api-key: test-key
+  base-url: https://api.rawg.io/api
+
+twitch:
+  client-id: test
+  client-secret: test
+  redirect-uri: http://localhost:5173/twitch/callback
+  auth-url: https://id.twitch.tv/oauth2/authorize
+  token-url: https://id.twitch.tv/oauth2/token
+  api-url: https://api.twitch.tv/helix

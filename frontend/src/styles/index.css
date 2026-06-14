@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0b0f15;
+  --color-surface: rgba(21, 26, 37, 0.88);
+  --color-surface-2: rgba(28, 34, 49, 0.92);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #f4f1ea;
+  --color-text-secondary: #9aa3b2;
+
+  --color-accent: #b98bff;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(185, 139, 255, 0.12);
+
+  --color-badge-bg: rgba(185, 139, 255, 0.12);
+  --color-badge-text: #b98bff;
+
+  --color-score-high: #5fd17a;
+  --color-score-mid: #ffb23e;
+  --color-score-low: #ff6b6b;
+
+  --shadow-panel: 0 30px 80px rgba(0, 0, 0, 0.42);
+}
+
+.light {
+  --color-bg: #f6f7fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f2f8;
+  --color-border: #e5e8f0;
+  --color-text: #1b1d26;
+  --color-text-secondary: #6a7081;
+
+  --color-accent: #7a3fd6;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(122, 63, 214, 0.1);
+
+  --color-badge-bg: rgba(122, 63, 214, 0.1);
+  --color-badge-text: #7a3fd6;
+
+  --color-score-high: #1f9d54;
+  --color-score-mid: #c8791a;
+  --color-score-low: #dc2626;
+
+  --shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text font-sans;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(185, 139, 255, 0.10), transparent 24%),
+    radial-gradient(circle at 84% 10%, rgba(122, 63, 214, 0.07), transparent 22%);
+  background-attachment: fixed;
+  transition: background-color 0.2s, color 0.2s;
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>Bem-vindo ao NexusPlay</title>
+  <style>
+    /* Fontes só carregam em alguns clientes (Apple Mail etc.); há fallback em todo lugar */
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap');
+    body{ margin:0; padding:0; width:100%; background:#0E1016; -webkit-text-size-adjust:100%; }
+    table{ border-collapse:collapse; }
+    a{ color:#B98BFF; }
+    .btn:hover{ background:#7C3AED !important; }
+    @media (max-width:620px){
+      .container{ width:100% !important; }
+      .px{ padding-left:22px !important; padding-right:22px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#0E1016;">
+
+  <!-- preheader oculto -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#0E1016;">
+    Sua conta NexusPlay está pronta. Bora jogar. &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0E1016;">
+    <tr>
+      <td align="center" style="padding:28px 16px;">
+
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0"
+               style="width:600px; max-width:600px; background:#12141C; border:1px solid #242838; border-radius:16px; overflow:hidden;">
+
+          <!-- HEADER -->
+          <tr>
+            <td class="px" style="padding:22px 32px; border-bottom:1px solid #242838;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="40" height="40" align="center" valign="middle"
+                      style="width:40px; height:40px; background:#8B5CF6; border-radius:10px; color:#FFFFFF; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:15px;">NP</td>
+                  <td style="padding-left:12px; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:16px; letter-spacing:.16em; color:#E8E9F0;">NEXUSPLAY</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CONTENT -->
+          <tr>
+            <td class="px" style="padding:34px 32px 8px;">
+              <div style="font-family:'Space Mono','Courier New',monospace; font-size:11px; letter-spacing:.16em; color:#FFB23E;">CONTA CRIADA · LENDÁRIO</div>
+              <h1 style="margin:12px 0 0; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:26px; line-height:1.2; color:#F0F1F6;">
+                Bem-vindo ao squad, <span th:text="${username}">Pedro</span>.
+              </h1>
+              <p style="margin:14px 0 0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.6; color:#C4C8D4;">
+                Sua conta está pronta. No NexusPlay você acompanha seus amigos ao vivo, registra suas notas e recebe recomendações que dropam na medida do seu gosto.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ACHIEVEMENT CARD (assinatura de raridade) -->
+          <tr>
+            <td class="px" style="padding:22px 32px 6px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                     style="background:#171A24; border:1px solid #323750; border-radius:12px;">
+                <tr>
+                  <!-- spine dourado -->
+                  <td width="4" style="width:4px; background:#FFB23E; border-radius:12px 0 0 12px;">&nbsp;</td>
+                  <td style="padding:16px 18px;">
+                    <div style="font-family:'Space Mono','Courier New',monospace; font-size:10px; letter-spacing:.14em; color:#FFB23E;">★ CONQUISTA DESBLOQUEADA</div>
+                    <div style="margin-top:5px; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:16px; color:#F0F1F6;">Primeiro login</div>
+                    <!-- meter -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:11px;">
+                      <tr>
+                        <td width="22" height="6" style="background:#FFB23E; border-radius:2px;">&nbsp;</td><td width="3">&nbsp;</td>
+                        <td width="22" height="6" style="background:#FFB23E; border-radius:2px;">&nbsp;</td><td width="3">&nbsp;</td>
+                        <td width="22" height="6" style="background:#FFB23E; border-radius:2px;">&nbsp;</td><td width="3">&nbsp;</td>
+                        <td width="22" height="6" style="background:#FFB23E; border-radius:2px;">&nbsp;</td><td width="3">&nbsp;</td>
+                        <td width="22" height="6" style="background:#FFB23E; border-radius:2px;">&nbsp;</td><td width="3">&nbsp;</td>
+                        <td width="22" height="6" style="background:#242838; border-radius:2px;">&nbsp;</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td class="px" align="left" style="padding:24px 32px 6px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#8B5CF6" class="btn" style="background:#8B5CF6; border-radius:10px;">
+                    <a th:href="${ctaUrl}" href="https://nexusplay.gg/entrar"
+                       style="display:inline-block; padding:14px 30px; font-family:'Chakra Petch','Segoe UI',Tahoma,sans-serif; font-weight:700; font-size:14px; letter-spacing:.02em; color:#FFFFFF; text-decoration:none;">
+                      Entrar no NexusPlay
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="px" style="padding:14px 32px 30px;">
+              <p style="margin:0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; line-height:1.6; color:#7B8094;">
+                Dica: complete seu perfil e marque seus jogos favoritos — quanto mais o NexusPlay te conhece, melhores os drops.
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td class="px" style="padding:20px 32px; border-top:1px solid #242838;">
+              <p style="margin:0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; line-height:1.6; color:#7B8094;">
+                Você recebeu este e-mail porque criou uma conta no NexusPlay.<br>
+                © 2026 NexusPlay · sua rede de jogos
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
